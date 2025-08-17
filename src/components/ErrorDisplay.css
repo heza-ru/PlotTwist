@@ -1,0 +1,108 @@
+.error-display {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 8px 0;
+    border: 1px solid;
+    animation: slideIn 0.3s ease-out;
+}
+
+.error-display--error {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+}
+
+.error-display--warning {
+    background-color: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.3);
+    color: #f59e0b;
+}
+
+.error-display--info {
+    background-color: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.3);
+    color: #3b82f6;
+}
+
+.error-display__content {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.error-display__icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.error-display__messages {
+    flex: 1;
+    min-width: 0;
+}
+
+.error-display__message {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 4px;
+}
+
+.error-display__message:last-child {
+    margin-bottom: 0;
+}
+
+.error-display__dismiss {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    flex-shrink: 0;
+    opacity: 0.7;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.error-display__dismiss:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.error-display__dismiss:focus {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .error-display {
+        padding: 10px 12px;
+        margin: 6px 0;
+    }
+
+    .error-display__content {
+        gap: 10px;
+    }
+
+    .error-display__message {
+        font-size: 13px;
+    }
+}

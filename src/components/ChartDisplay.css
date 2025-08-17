@@ -1,0 +1,321 @@
+.chart-display {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.chart-display.loading {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-container {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.loading-spinner-large {
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+.loading-text {
+    font-size: 1.1rem;
+    margin: 0;
+    font-weight: 500;
+}
+
+.chart-display.empty {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-state {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 400px;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: white;
+    margin: 0 0 0.5rem 0;
+}
+
+.empty-description {
+    font-size: 1rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.chart-container {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 400px;
+    margin-bottom: 2rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chart-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.export-section {
+    flex-shrink: 0;
+}
+
+.export-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    margin: 0 0 1rem 0;
+}
+
+.export-buttons {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.export-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    min-width: 80px;
+    justify-content: center;
+}
+
+.export-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.export-button.png {
+    border-color: rgba(102, 126, 234, 0.3);
+}
+
+.export-button.png:hover {
+    background: rgba(102, 126, 234, 0.1);
+    border-color: rgba(102, 126, 234, 0.5);
+}
+
+.export-button.svg {
+    border-color: rgba(245, 87, 108, 0.3);
+}
+
+.export-button.svg:hover {
+    background: rgba(245, 87, 108, 0.1);
+    border-color: rgba(245, 87, 108, 0.5);
+}
+
+.export-icon {
+    font-size: 1rem;
+}
+
+.loading-spinner-small {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.export-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.export-button:disabled:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: none;
+    box-shadow: none;
+}
+
+.export-progress {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 80px;
+}
+
+.export-progress-text {
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: center;
+    opacity: 0.9;
+}
+
+.export-progress-percent {
+    font-size: 0.7rem;
+    font-weight: 600;
+    opacity: 0.8;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Responsive adjustments for export progress */
+@media (max-width: 768px) {
+    .export-progress-text {
+        font-size: 0.7rem;
+    }
+
+    .export-progress-percent {
+        font-size: 0.65rem;
+    }
+}
+
+.chart-metadata {
+    flex: 1;
+    min-width: 300px;
+}
+
+.metadata-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.metadata-item:last-child {
+    margin-bottom: 0;
+}
+
+.metadata-label {
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    min-width: 80px;
+    flex-shrink: 0;
+}
+
+.metadata-value {
+    color: rgba(255, 255, 255, 0.9);
+    flex: 1;
+}
+
+.metadata-value.prompt {
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.4;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .chart-container {
+        padding: 1.5rem;
+    }
+
+    .chart-wrapper {
+        height: 300px;
+        padding: 0.75rem;
+    }
+
+    .chart-actions {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .export-section {
+        width: 100%;
+    }
+
+    .export-buttons {
+        justify-content: center;
+    }
+
+    .chart-metadata {
+        min-width: auto;
+    }
+
+    .metadata-item {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .metadata-label {
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .chart-container {
+        padding: 1rem;
+    }
+
+    .chart-wrapper {
+        height: 250px;
+        padding: 0.5rem;
+    }
+
+    .export-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .export-button {
+        width: 100%;
+    }
+
+    .empty-icon {
+        font-size: 3rem;
+    }
+
+    .empty-title {
+        font-size: 1.25rem;
+    }
+
+    .empty-description {
+        font-size: 0.9rem;
+    }
+}

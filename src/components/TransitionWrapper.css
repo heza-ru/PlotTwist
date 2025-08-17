@@ -1,0 +1,57 @@
+.transition-wrapper {
+    transition-property: opacity, transform;
+    transition-timing-function: ease-out;
+    will-change: opacity, transform;
+}
+
+/* Fade transition */
+.transition-wrapper--fade.transition-wrapper--hidden {
+    opacity: 0;
+}
+
+.transition-wrapper--fade.transition-wrapper--visible {
+    opacity: 1;
+}
+
+/* Slide transition */
+.transition-wrapper--slide.transition-wrapper--hidden {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.transition-wrapper--slide.transition-wrapper--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Scale transition */
+.transition-wrapper--scale.transition-wrapper--hidden {
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+.transition-wrapper--scale.transition-wrapper--visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Smooth hardware acceleration */
+.transition-wrapper {
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .transition-wrapper {
+        transition-duration: 0.1s !important;
+    }
+
+    .transition-wrapper--slide.transition-wrapper--hidden {
+        transform: translateY(5px);
+    }
+
+    .transition-wrapper--scale.transition-wrapper--hidden {
+        transform: scale(0.98);
+    }
+}
