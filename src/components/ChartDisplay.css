@@ -1,174 +1,254 @@
+/* ========================================
+   Modern Chart Display
+======================================== */
 .chart-display {
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: slideInUp var(--duration-500) var(--ease-out);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-8));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .chart-display.loading {
-    min-height: 400px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .loading-container {
-    text-align: center;
-    color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
 }
 
 .loading-spinner-large {
-    width: 48px;
-    height: 48px;
-    border: 4px solid rgba(255, 255, 255, 0.1);
-    border-top: 4px solid #667eea;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin: 0 auto 1rem;
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--color-border-subtle);
+  border-top: 3px solid var(--color-primary);
+  border-radius: 50%;
+  animation: spin var(--duration-700) linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .loading-text {
-    font-size: 1.1rem;
-    margin: 0;
-    font-weight: 500;
+  font-size: var(--font-size-lg);
+  margin: 0;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.loading-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  margin: 0;
 }
 
 .chart-display.empty {
-    min-height: 400px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .empty-state {
-    text-align: center;
-    color: rgba(255, 255, 255, 0.7);
-    max-width: 400px;
+  text-align: center;
+  color: var(--color-text-tertiary);
+  max-width: 400px;
+  padding: var(--space-8);
 }
 
 .empty-icon {
-    font-size: 4rem;
-    margin-bottom: 1rem;
-    opacity: 0.5;
+  font-size: 3rem;
+  margin-bottom: var(--space-4);
+  opacity: 0.4;
 }
 
 .empty-title {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: white;
-    margin: 0 0 0.5rem 0;
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-2) 0;
 }
 
 .empty-description {
-    font-size: 1rem;
-    margin: 0;
-    line-height: 1.5;
+  font-size: var(--font-size-sm);
+  margin: 0;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
 }
 
+/* ========================================
+   Modern Chart Container
+======================================== */
 .chart-container {
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 16px;
-    padding: 2rem;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  background: var(--glass-bg-elevated);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
 }
 
 .chart-wrapper {
-    position: relative;
-    height: 400px;
-    margin-bottom: 2rem;
-    background: rgba(255, 255, 255, 0.02);
-    border-radius: 12px;
-    padding: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  min-height: 400px;
+  margin-bottom: var(--space-6);
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border-subtle);
+  overflow: hidden;
 }
 
 .chart-actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 2rem;
-    flex-wrap: wrap;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-6);
+  flex-wrap: wrap;
 }
 
+/* ========================================
+   Modern Export Section
+======================================== */
 .export-section {
-    flex-shrink: 0;
+  background: var(--color-surface-interactive);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-subtle);
 }
 
 .export-title {
-    font-size: 1rem;
-    font-weight: 600;
-    color: white;
-    margin: 0 0 1rem 0;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-3) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.export-title::before {
+  content: '⬇️';
+  font-size: var(--font-size-sm);
 }
 
 .export-buttons {
-    display: flex;
-    gap: 0.75rem;
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
 }
 
 .export-button {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.6rem 1rem;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.08);
-    color: white;
-    min-width: 80px;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--duration-200) var(--ease-out);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  min-width: 80px;
+  white-space: nowrap;
+}
+
+.export-button:hover:not(:disabled) {
+  background: var(--color-surface-elevated);
+  border-color: var(--color-border-focus);
+  color: var(--color-text-primary);
+  transform: translateY(-1px);
+}
+
+.export-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.export-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left var(--duration-slow) var(--ease-out);
 }
 
 .export-button:hover {
-    background: rgba(255, 255, 255, 0.15);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+.export-button:hover::before {
+    left: 100%;
 }
 
 .export-button.png {
-    border-color: rgba(102, 126, 234, 0.3);
+    border-color: var(--color-primary);
+    background: linear-gradient(135deg, rgba(74, 158, 255, 0.1), rgba(74, 158, 255, 0.05));
 }
 
 .export-button.png:hover {
-    background: rgba(102, 126, 234, 0.1);
-    border-color: rgba(102, 126, 234, 0.5);
+    background: linear-gradient(135deg, rgba(74, 158, 255, 0.2), rgba(74, 158, 255, 0.1));
+    border-color: var(--color-primary-hover);
+    box-shadow: 0 8px 25px rgba(74, 158, 255, 0.3);
 }
 
 .export-button.svg {
-    border-color: rgba(245, 87, 108, 0.3);
+    border-color: var(--color-secondary);
+    background: linear-gradient(135deg, rgba(245, 87, 108, 0.1), rgba(245, 87, 108, 0.05));
 }
 
 .export-button.svg:hover {
-    background: rgba(245, 87, 108, 0.1);
-    border-color: rgba(245, 87, 108, 0.5);
+    background: linear-gradient(135deg, rgba(245, 87, 108, 0.2), rgba(245, 87, 108, 0.1));
+    border-color: var(--color-secondary-hover);
+    box-shadow: 0 8px 25px rgba(245, 87, 108, 0.3);
 }
 
 .export-icon {
-    font-size: 1rem;
+    font-size: var(--font-size-base);
+    transition: transform var(--duration-normal) var(--ease-bounce);
 }
 
-.loading-spinner-small {
-    width: 16px;
-    height: 16px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-top: 2px solid white;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
+.export-button:hover .export-icon {
+    transform: scale(1.2);
 }
 
 .export-button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
-    transform: none;
+    transform: none !important;
 }
 
 .export-button:disabled:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--glass-bg);
     transform: none;
     box-shadow: none;
 }
@@ -239,6 +319,41 @@
     font-style: italic;
     color: rgba(255, 255, 255, 0.7);
     line-height: 1.4;
+}
+
+/* Advanced Options Button Styles */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.advanced-options-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, rgba(138, 43, 226, 0.8) 0%, rgba(75, 0, 130, 0.8) 100%);
+    border: 1px solid rgba(138, 43, 226, 0.3);
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(138, 43, 226, 0.2);
+}
+
+.advanced-options-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(138, 43, 226, 0.3);
+    background: linear-gradient(135deg, rgba(138, 43, 226, 0.9) 0%, rgba(75, 0, 130, 0.9) 100%);
+    border-color: rgba(138, 43, 226, 0.5);
+}
+
+.advanced-options-button .button-icon {
+    font-size: 1.2rem;
 }
 
 @keyframes spin {

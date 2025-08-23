@@ -1,0 +1,438 @@
+/* Perspective Chart Display Styles */
+.perspective-chart-container {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.perspective-chart-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Chart Controls */
+.chart-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chart-type-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chart-type-selector label {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.chart-type-select {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    color: #ffffff;
+    padding: 8px 12px;
+    font-size: 14px;
+    min-width: 180px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.chart-type-select:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.chart-type-select:focus {
+    outline: none;
+    border-color: #4a9eff;
+    box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.2);
+}
+
+.chart-type-select option {
+    background: #1a1a2e;
+    color: #ffffff;
+    padding: 8px;
+}
+
+/* Perspective Info */
+.perspective-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(74, 158, 255, 0.1);
+    border: 1px solid rgba(74, 158, 255, 0.2);
+    border-radius: 20px;
+    color: #4a9eff;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.info-icon {
+    font-size: 14px;
+}
+
+.info-text {
+    white-space: nowrap;
+}
+
+/* Enhanced Chart Wrapper */
+.chart-wrapper {
+    position: relative;
+    margin: 20px 0;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Perspective Viewer Customization */
+perspective-viewer {
+    --rt-pos-cell--color: rgba(74, 158, 255, 0.8);
+    --rt-neg-cell--color: rgba(255, 100, 100, 0.8);
+    --rt-hover--background: rgba(255, 255, 255, 0.1);
+    --rt-selection--background: rgba(74, 158, 255, 0.2);
+    --rt-selection--border: 1px solid rgba(74, 158, 255, 0.4);
+    --rt-pos-cell--background: rgba(74, 158, 255, 0.1);
+    --rt-neg-cell--background: rgba(255, 100, 100, 0.1);
+    --rt-pos-cell--color: #4a9eff;
+    --rt-neg-cell--color: #ff6464;
+    --rt-hover--color: #ffffff;
+    --rt-selection--color: #4a9eff;
+    --rt-selection--background: rgba(74, 158, 255, 0.1);
+    --rt-selection--border: 1px solid rgba(74, 158, 255, 0.3);
+}
+
+/* Chart Actions Enhancement */
+.chart-actions {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: start;
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.advanced-options-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.advanced-options-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.advanced-options-button:active {
+    transform: translateY(0);
+}
+
+.button-icon {
+    font-size: 16px;
+}
+
+/* Export Section Enhancement */
+.export-section {
+    text-align: center;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.export-title {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+}
+
+.export-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.export-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.export-button.png {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+    color: #ffffff;
+    box-shadow: 0 3px 12px rgba(255, 107, 107, 0.3);
+}
+
+.export-button.svg {
+    background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+    color: #ffffff;
+    box-shadow: 0 3px 12px rgba(78, 205, 196, 0.3);
+}
+
+.export-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.export-button:active {
+    transform: translateY(0);
+}
+
+.export-icon {
+    font-size: 14px;
+}
+
+/* Chart Metadata Enhancement */
+.chart-metadata {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.metadata-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+}
+
+.metadata-label {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.metadata-value {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.metadata-value.prompt {
+    max-width: 300px;
+    font-style: italic;
+    color: #4a9eff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .chart-controls {
+        flex-direction: column;
+        gap: 16px;
+        align-items: stretch;
+    }
+    
+    .chart-type-selector {
+        justify-content: center;
+    }
+    
+    .perspective-info {
+        justify-content: center;
+    }
+    
+    .chart-actions {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .export-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .chart-metadata {
+        align-items: stretch;
+    }
+    
+    .metadata-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+    
+    .metadata-value {
+        text-align: left;
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .chart-type-select {
+        min-width: 150px;
+        font-size: 13px;
+    }
+    
+    .perspective-info {
+        font-size: 11px;
+        padding: 6px 12px;
+    }
+    
+    .advanced-options-button {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+    
+    .export-button {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+
+/* Loading and Empty States */
+.chart-display.loading,
+.chart-display.empty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.loading-container,
+.empty-state {
+    text-align: center;
+    padding: 40px;
+}
+
+.loading-spinner-large {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top: 4px solid #4a9eff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text,
+.empty-title {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+}
+
+.empty-description {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: block;
+}
+
+/* Animation Enhancements */
+.chart-display {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.perspective-chart-container {
+    animation: slideIn 0.8s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Hover Effects */
+.chart-controls:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.chart-wrapper:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.chart-actions:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.15);
+}

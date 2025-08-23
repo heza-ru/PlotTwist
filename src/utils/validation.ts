@@ -163,7 +163,11 @@ export const sanitizePrompt = (prompt: string): string => {
  * Validate chart type selection
  */
 export const validateChartType = (chartType: string): ValidationResult => {
-  const validTypes = ["", "bar", "line", "pie", "scatter", "histogram"];
+  const validTypes = [
+    "", "bar", "line", "pie", "scatter", "heatmap", "bubble", 
+    "wordcloud", "sankey", "themeriver", "radar", "stacked-bar", 
+    "sunburst", "funnel", "treemap", "candlestick", "flow", "area", "gantt"
+  ];
 
   if (!validTypes.includes(chartType)) {
     return {

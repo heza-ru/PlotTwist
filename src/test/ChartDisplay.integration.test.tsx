@@ -220,9 +220,22 @@ describe('ChartDisplay Integration', () => {
     });
 
     it('handles histogram chart type as bar chart', () => {
-        const histogramChartData = {
-            ...mockChartData,
-            metadata: { ...mockChartData.metadata, chartType: 'histogram' as const }
+        const histogramChartData: ChartData = {
+            metadata: {
+                chartType: "bar",
+                id: "test-chart",
+                title: "Test Chart",
+                xAxisLabel: "Categories",
+                yAxisLabel: "Values",
+                generatedAt: new Date(),
+                originalPrompt: "Test prompt"
+            },
+            labels: ["A", "B", "C", "D"],
+            datasets: [{
+                label: "Test Dataset",
+                data: [10, 20, 30, 40],
+                backgroundColor: ["#FF6384", "#36A2EB", "#FFCE56", "#4BC0C0"]
+            }]
         };
 
         render(

@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useMemo, useRef } from "react";
 
 export interface ProgressStep {
   id: string;
@@ -16,14 +16,22 @@ export interface ProgressState {
 export const useProgressTracking = (
   steps: Omit<ProgressStep, "progress">[]
 ) => {
-  const [progressState, setProgressState] = useState<ProgressState>({
+  // Memoize initial state to prevent unnecessary recalculations
+  const initialState = useMemo((): ProgressState => ({
     currentStep: steps[0]?.id || "",
     overallProgress: 0,
     steps: steps.map((step) => ({ ...step, progress: 0 })),
     isComplete: false,
-  });
+  }), [steps]);
+
+  const [progressState, setProgressState] = useState<ProgressState>(initialState);
+  
+  // Use ref to track if component is mounted
+  const isMountedRef = useRef(true);
 
   const updateStepProgress = useCallback((stepId: string, progress: number) => {
+    if (!isMountedRef.current) return;
+    
     setProgressState((prev) => {
       const updatedSteps = prev.steps.map((step) =>
         step.id === stepId
@@ -46,6 +54,8 @@ export const useProgressTracking = (
   }, []);
 
   const setCurrentStep = useCallback((stepId: string) => {
+    if (!isMountedRef.current) return;
+    
     setProgressState((prev) => ({
       ...prev,
       currentStep: stepId,
@@ -60,13 +70,10 @@ export const useProgressTracking = (
   );
 
   const reset = useCallback(() => {
-    setProgressState({
-      currentStep: steps[0]?.id || "",
-      overallProgress: 0,
-      steps: steps.map((step) => ({ ...step, progress: 0 })),
-      isComplete: false,
-    });
-  }, [steps]);
+    if (!isMountedRef.current) return;
+    
+    setProgressState(initialState);
+  }, [initialState]);
 
   const getCurrentStepLabel = useCallback(() => {
     const currentStep = progressState.steps.find(
@@ -75,6 +82,11 @@ export const useProgressTracking = (
     return currentStep?.label || "";
   }, [progressState.currentStep, progressState.steps]);
 
+  // Cleanup function for unmount
+  const cleanup = useCallback(() => {
+    isMountedRef.current = false;
+  }, []);
+
   return {
     progressState,
     updateStepProgress,
@@ -82,5 +94,6 @@ export const useProgressTracking = (
     completeStep,
     reset,
     getCurrentStepLabel,
+    cleanup,
   };
 };

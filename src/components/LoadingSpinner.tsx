@@ -1,57 +1,103 @@
 import React from 'react';
+import ShimmerLoader from './ShimmerLoader';
 import './LoadingSpinner.css';
 
-export interface LoadingSpinnerProps {
-    size?: 'small' | 'medium' | 'large';
-    message?: string;
-    progress?: number; // 0-100
-    showProgress?: boolean;
-    className?: string;
+interface LoadingSpinnerProps {
+  size?: 'small' | 'medium' | 'large';
+  text?: string;
+  progress?: number;
+  showProgress?: boolean;
+  variant?: 'default' | 'chart' | 'export' | 'shimmer' | 'dots' | 'pulse';
+  shimmerType?: 'chart' | 'form' | 'card' | 'text';
 }
 
 const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
-    size = 'medium',
-    message,
-    progress,
-    showProgress = false,
-    className = ''
+  size = 'medium',
+  text,
+  progress,
+  showProgress = false,
+  variant = 'default',
+  shimmerType = 'card'
 }) => {
-    const getSizeClass = () => {
-        switch (size) {
-            case 'small':
-                return 'loading-spinner--small';
-            case 'large':
-                return 'loading-spinner--large';
-            default:
-                return 'loading-spinner--medium';
-        }
-    };
-
+  // If shimmer variant, use ShimmerLoader component
+  if (variant === 'shimmer') {
     return (
-        <div className={`loading-spinner ${getSizeClass()} ${className}`}>
-            <div className="loading-spinner__circle">
-                <div className="loading-spinner__inner"></div>
-            </div>
-
-            {message && (
-                <div className="loading-spinner__message">{message}</div>
-            )}
-
-            {showProgress && typeof progress === 'number' && (
-                <div className="loading-spinner__progress">
-                    <div className="loading-spinner__progress-bar">
-                        <div
-                            className="loading-spinner__progress-fill"
-                            style={{ width: `${Math.max(0, Math.min(100, progress))}%` }}
-                        ></div>
-                    </div>
-                    <div className="loading-spinner__progress-text">
-                        {Math.round(Math.max(0, Math.min(100, progress)))}%
-                    </div>
-                </div>
-            )}
-        </div>
+      <div className={`loading-container ${size}`}>
+        <ShimmerLoader variant={shimmerType} />
+        {text && <p className="loading-text shimmer-text">{text}</p>}
+      </div>
     );
+  }
+
+  // Enhanced loading variants
+  if (variant === 'dots') {
+    return (
+      <div className={`loading-container ${size}`}>
+        <div className="loading-dots">
+          <div className="dot"></div>
+          <div className="dot"></div>
+          <div className="dot"></div>
+        </div>
+        {text && <p className="loading-text">{text}</p>}
+      </div>
+    );
+  }
+
+  if (variant === 'pulse') {
+    return (
+      <div className={`loading-container ${size}`}>
+        <div className="loading-pulse">
+          <div className="pulse-ring"></div>
+          <div className="pulse-ring"></div>
+          <div className="pulse-ring"></div>
+        </div>
+        {text && <p className="loading-text">{text}</p>}
+      </div>
+    );
+  }
+
+  // Original enhanced spinner
+  const getIconForVariant = () => {
+    switch (variant) {
+      case 'chart': return '📊';
+      case 'export': return '💾';
+      default: return '✨';
+    }
+  };
+
+  return (
+    <div className={`loading-spinner-container ${size}`}>
+      <div className="loading-content">
+        <div className="spinner-wrapper">
+          <div className="loading-spinner-enhanced" />
+          <div className="spinner-icon">{getIconForVariant()}</div>
+        </div>
+        
+        {text && (
+          <div className="loading-text-wrapper">
+            <p className="loading-text">{text}</p>
+            {showProgress && typeof progress === 'number' && (
+              <div className="progress-container">
+                <div className="progress-bar">
+                  <div 
+                    className="progress-fill" 
+                    style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
+                  />
+                </div>
+                <span className="progress-text">{Math.round(progress)}%</span>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+      
+      <div className="loading-particles">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div key={i} className={`particle particle-${i + 1}`} />
+        ))}
+      </div>
+    </div>
+  );
 };
 
 export default LoadingSpinner;

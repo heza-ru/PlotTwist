@@ -1,0 +1,260 @@
+/* ========================================
+   Modern Shimmer Loading Effects
+======================================== */
+.shimmer-loader {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.shimmer-container {
+  position: relative;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border-subtle);
+}
+
+/* Base shimmer animation */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Shimmer overlay effect */
+.shimmer-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 20%,
+    rgba(255, 255, 255, 0.06) 60%,
+    transparent 100%
+  );
+  animation: shimmer 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Base shimmer elements */
+.shimmer-line {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-interactive) 25%,
+    var(--color-surface-elevated) 50%,
+    var(--color-surface-interactive) 75%
+  );
+  background-size: 200% 100%;
+  animation: pulse 1.5s ease-in-out infinite alternate;
+  border-radius: var(--radius-sm);
+  height: 16px;
+  margin-bottom: var(--space-2);
+}
+
+.shimmer-title {
+  height: 20px;
+  width: 60%;
+  margin-bottom: var(--space-3);
+}
+
+.shimmer-subtitle {
+  height: 14px;
+  width: 40%;
+  margin-bottom: var(--space-4);
+}
+
+.shimmer-text-long {
+  width: 100%;
+}
+
+.shimmer-text-medium {
+  width: 80%;
+}
+
+.shimmer-text-short {
+  width: 45%;
+}
+
+.shimmer-label {
+  height: 14px;
+  width: 30%;
+  margin-bottom: var(--space-2);
+}
+
+/* Chart-specific shimmer */
+.shimmer-chart {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.shimmer-chart-header {
+  margin-bottom: var(--space-6);
+}
+
+.shimmer-chart-body {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: var(--space-4);
+}
+
+.shimmer-chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  width: 100%;
+  height: 200px;
+}
+
+.shimmer-bar {
+  flex: 1;
+  background: linear-gradient(
+    180deg,
+    var(--color-primary) 0%,
+    var(--color-surface-elevated) 100%
+  );
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  min-height: 20px;
+  animation: pulse 1.8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * 0.1s);
+}
+
+.shimmer-bar:nth-child(1) { animation-delay: 0s; }
+.shimmer-bar:nth-child(2) { animation-delay: 0.1s; }
+.shimmer-bar:nth-child(3) { animation-delay: 0.2s; }
+.shimmer-bar:nth-child(4) { animation-delay: 0.3s; }
+.shimmer-bar:nth-child(5) { animation-delay: 0.4s; }
+.shimmer-bar:nth-child(6) { animation-delay: 0.5s; }
+.shimmer-bar:nth-child(7) { animation-delay: 0.6s; }
+.shimmer-bar:nth-child(8) { animation-delay: 0.7s; }
+
+.shimmer-chart-footer {
+  margin-top: var(--space-4);
+}
+
+.shimmer-legend {
+  height: 12px;
+  width: 100%;
+}
+
+/* Form-specific shimmer */
+.shimmer-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.shimmer-input {
+  height: 60px;
+  background: var(--color-surface-interactive);
+  border-radius: var(--radius-md);
+  animation: pulse 1.5s ease-in-out infinite alternate;
+}
+
+.shimmer-buttons {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.shimmer-button {
+  height: 40px;
+  border-radius: var(--radius-md);
+  animation: pulse 1.5s ease-in-out infinite alternate;
+}
+
+.shimmer-primary {
+  width: 140px;
+  background: var(--color-primary);
+  opacity: 0.3;
+}
+
+.shimmer-secondary {
+  width: 100px;
+  background: var(--color-surface-elevated);
+}
+
+/* Text-specific shimmer */
+.shimmer-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Card-specific shimmer */
+.shimmer-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.shimmer-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Enhanced loading states for different contexts */
+.shimmer-loader.compact {
+  .shimmer-container {
+    padding: var(--space-4);
+  }
+  
+  .shimmer-title {
+    height: 16px;
+  }
+  
+  .shimmer-line {
+    height: 12px;
+  }
+}
+
+.shimmer-loader.large {
+  .shimmer-container {
+    padding: var(--space-8);
+  }
+  
+  .shimmer-title {
+    height: 24px;
+  }
+  
+  .shimmer-chart-body {
+    height: 400px;
+  }
+}
+
+/* Responsive shimmer */
+@media (max-width: 768px) {
+  .shimmer-container {
+    padding: var(--space-4);
+  }
+  
+  .shimmer-chart-bars {
+    height: 150px;
+  }
+  
+  .shimmer-buttons {
+    flex-direction: column;
+  }
+  
+  .shimmer-button {
+    width: 100%;
+  }
+}
